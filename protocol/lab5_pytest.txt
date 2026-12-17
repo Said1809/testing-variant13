@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Саид\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Саид\Desktop\Тестирование_вар13
+configfile: pytest.ini
+collecting ... collected 15 items
+
+tests/test_units.py::test_unit_catalog_passes PASSED                     [  6%]
+tests/test_units.py::test_try_parse_number_cases[12,5-12.5] PASSED       [ 13%]
+tests/test_units.py::test_try_parse_number_cases[1 990-1990.0] PASSED    [ 20%]
+tests/test_units.py::test_try_parse_number_cases[-3.5--3.5] PASSED       [ 26%]
+tests/test_units.py::test_try_parse_number_cases[-None] PASSED           [ 33%]
+tests/test_units.py::test_try_parse_number_cases[None-None] PASSED       [ 40%]
+tests/test_units.py::test_try_parse_number_cases[abc-None] PASSED        [ 46%]
+tests/test_units.py::test_try_parse_number_cases[--None] PASSED          [ 53%]
+tests/test_units.py::test_statistics_odd_series PASSED                   [ 60%]
+tests/test_units.py::test_statistics_service_keeps_missing_count PASSED  [ 66%]
+tests/test_units.py::test_row_filter_does_not_mutate_source PASSED       [ 73%]
+tests/test_units.py::test_group_sum_skips_non_numeric PASSED             [ 80%]
+tests/test_units.py::test_pearson_perfect_and_guards PASSED              [ 86%]
+tests/test_units.py::test_outlier_row_numbers_are_one_based PASSED       [ 93%]
+tests/test_units.py::test_dataset_numeric_series_counts_missing PASSED   [100%]
+
+============================= 15 passed in 0.04s ==============================

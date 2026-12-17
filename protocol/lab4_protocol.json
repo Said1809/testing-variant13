@@ -1,0 +1,230 @@
+{
+  "date": "18.11.2026",
+  "method": "Нефункциональное тестирование: производительность, объём, стресс, совместимость",
+  "passed": 13,
+  "failed": 0,
+  "thresholds": {
+    "PERF-01": 0.05,
+    "PERF-02": 0.05,
+    "PERF-03": 0.08,
+    "PERF-04": 0.4,
+    "PERF-05": 0.15,
+    "PERF-06": 2.0,
+    "PERF-07": 0.8,
+    "VOL-01": 6.0,
+    "VOL-02": 2.5,
+    "STR-01": 4.0,
+    "STR-02": null,
+    "CMP-01": null,
+    "CMP-02": 1.0
+  },
+  "metrics": [
+    {
+      "id": "PERF-01",
+      "seconds": 3.6e-05,
+      "threshold": 0.05,
+      "ok": true,
+      "operation": "describe",
+      "rows": 18
+    },
+    {
+      "id": "PERF-02",
+      "seconds": 3.3e-05,
+      "threshold": 0.05,
+      "ok": true,
+      "operation": "filter",
+      "rows": 18
+    },
+    {
+      "id": "PERF-03",
+      "seconds": 0.000122,
+      "threshold": 0.08,
+      "ok": true,
+      "operation": "pipeline",
+      "rows": 18
+    },
+    {
+      "id": "PERF-04",
+      "seconds": 0.003061,
+      "threshold": 0.4,
+      "ok": true,
+      "operation": "load",
+      "rows": 1000
+    },
+    {
+      "id": "PERF-05",
+      "seconds": 0.000369,
+      "threshold": 0.15,
+      "ok": true,
+      "operation": "describe",
+      "rows": 1000
+    },
+    {
+      "id": "PERF-06",
+      "seconds": 0.027874,
+      "threshold": 2.0,
+      "ok": true,
+      "operation": "load",
+      "rows": 10000
+    },
+    {
+      "id": "PERF-07",
+      "seconds": 0.023936,
+      "threshold": 0.8,
+      "ok": true,
+      "operation": "pipeline",
+      "rows": 10000
+    },
+    {
+      "id": "VOL-01",
+      "seconds": 1.222053,
+      "threshold": 6.0,
+      "ok": true,
+      "operation": "load",
+      "rows": 50000,
+      "peak_mb": 42.04
+    },
+    {
+      "id": "VOL-02",
+      "seconds": 0.017446,
+      "threshold": 2.5,
+      "ok": true,
+      "operation": "describe",
+      "rows": 50000
+    },
+    {
+      "id": "STR-01",
+      "seconds": 0.735303,
+      "threshold": 4.0,
+      "ok": true,
+      "operation": "stress_total",
+      "rows": 5000,
+      "cycles": 30,
+      "mean": 0.02451
+    },
+    {
+      "id": "CMP-01",
+      "seconds": 0.000223,
+      "threshold": null,
+      "ok": true,
+      "operation": "bom_load",
+      "rows": 18
+    },
+    {
+      "id": "CMP-02",
+      "seconds": 0.011626,
+      "threshold": 1.0,
+      "ok": true,
+      "operation": "wide",
+      "rows": 2000,
+      "cols": 20
+    }
+  ],
+  "cases": [
+    {
+      "id": "PERF-01",
+      "class": "Производительность. Статистика учебного файла",
+      "input": "orders.csv, 18 строк; загрузка 0.75 мс",
+      "expected": "describe(price) ≤ 50 мс, n=18",
+      "actual": "0.04 мс, n=18",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "PERF-02",
+      "class": "Производительность. Фильтр учебного файла",
+      "input": "orders.csv, category = Электроника",
+      "expected": "filter ≤ 50 мс, 7 строк",
+      "actual": "0.03 мс, 7 строк",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "PERF-03",
+      "class": "Производительность. Пакет операций учебного файла",
+      "input": "статистика + фильтр + группы + корреляция + выбросы",
+      "expected": "суммарно ≤ 80 мс",
+      "actual": "0.12 мс",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "PERF-04",
+      "class": "Производительность. Загрузка 1 000 строк",
+      "input": "data/lab4/orders_1000.csv",
+      "expected": "load ≤ 400 мс, 1000 строк",
+      "actual": "3.06 мс, 1000 строк",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "PERF-05",
+      "class": "Производительность. Статистика 1 000 строк",
+      "input": "orders_1000.csv, price",
+      "expected": "describe ≤ 150 мс",
+      "actual": "0.37 мс, n=1000",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "PERF-06",
+      "class": "Производительность. Загрузка 10 000 строк",
+      "input": "data/lab4/orders_10000.csv",
+      "expected": "load ≤ 2.00 с, 10000 строк",
+      "actual": "0.0279 с, 10000 строк",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "PERF-07",
+      "class": "Производительность. Конвейер 10 000 строк",
+      "input": "describe + filter + groups + correlate + outliers",
+      "expected": "суммарно ≤ 0.80 с",
+      "actual": "0.0239 с",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "VOL-01",
+      "class": "Объёмное тестирование. Загрузка 50 000 строк",
+      "input": "data/lab4/orders_50000.csv",
+      "expected": "load ≤ 6.00 с без исключения, 50000 строк",
+      "actual": "1.2221 с, 50000 строк, пик памяти ≈ 42.0 МБ",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "VOL-02",
+      "class": "Объёмное тестирование. Статистика 50 000 строк",
+      "input": "orders_50000.csv, price",
+      "expected": "describe ≤ 2.50 с, n=50000",
+      "actual": "0.0174 с, n=50000",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "STR-01",
+      "class": "Стресс. 30 циклов загрузка+конвейер на 5 000 строк",
+      "input": "data/lab4/orders_5000.csv × 30",
+      "expected": "суммарно ≤ 4.00 с, отказов 0",
+      "actual": "сумма 0.7353 с, среднее 24.51 мс, отказов 0",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "STR-02",
+      "class": "Стресс. Устойчивость без исключений",
+      "input": "те же 30 циклов",
+      "expected": "0 исключений, 30 успешных циклов",
+      "actual": "отказов 0, успешных 30",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "CMP-01",
+      "class": "Совместимость. UTF-8 с BOM",
+      "input": "data/lab4/orders_bom.csv",
+      "expected": "18 строк, среднее price совпадает с обычным UTF-8",
+      "actual": "18 строк, mean=9050.277777777777, Δ=0.00e+00, 0.22 мс",
+      "status": "ПРОЙДЕН"
+    },
+    {
+      "id": "CMP-02",
+      "class": "Совместимость по форме данных. Широкий CSV",
+      "input": "data/lab4/wide_2000x20.csv",
+      "expected": "load+describe+group ≤ 1.00 с, 20 столбцов",
+      "actual": "0.0116 с, строк 2000, столбцов 20, групп 1000",
+      "status": "ПРОЙДЕН"
+    }
+  ],
+  "defects": []
+}

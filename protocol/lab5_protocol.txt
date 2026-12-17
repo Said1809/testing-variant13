@@ -1,0 +1,153 @@
+ПРОТОКОЛ UNIT-ТЕСТИРОВАНИЯ
+Приложение: Интерактивный анализ набора данных
+Вариант: 13
+Дата: 18.11.2026
+Всего: 24, пройдено: 24, не пройдено: 0
+Модули: Correlation.pearson, Dataset.copy, Dataset.from_csv, Dataset.numeric_series, Dataset.require_column, GroupAggregator.aggregate, OutlierFinder.find, RowFilter.apply, StatisticsService.describe, numbers.try_parse_number, statistics.mean / median / sample_stdev, statistics.median, statistics.quartiles, statistics.sample_stdev
+
+UNIT-01 | ПРОЙДЕН
+Unit: numbers.try_parse_number
+Вход: ячейка «12,5»
+Ожидалось: 12.5
+Получено: 12.5
+
+UNIT-02 | ПРОЙДЕН
+Unit: numbers.try_parse_number
+Вход: ячейка «1 990»
+Ожидалось: 1990.0
+Получено: 1990.0
+
+UNIT-03 | ПРОЙДЕН
+Unit: numbers.try_parse_number
+Вход: '' / None / 'abc' / '-'
+Ожидалось: четыре раза None
+Получено: [None, None, None, None]
+
+UNIT-04 | ПРОЙДЕН
+Unit: statistics.mean / median / sample_stdev
+Вход: ряд 1,2,3,4,5
+Ожидалось: mean=3, median=3, stdev=sqrt(2.5)
+Получено: mean=3.0, median=3, stdev=1.581139
+
+UNIT-05 | ПРОЙДЕН
+Unit: statistics.median
+Вход: чётный ряд 10,20
+Ожидалось: 15
+Получено: 15.0
+
+UNIT-06 | ПРОЙДЕН
+Unit: statistics.quartiles
+Вход: 1,2,3,4,5 — нечётный n, центр не в половинах
+Ожидалось: Q1=1.5, Q2=3, Q3=4.5
+Получено: (1.5, 3, 4.5)
+
+UNIT-07 | ПРОЙДЕН
+Unit: statistics.sample_stdev
+Вход: один элемент
+Ожидалось: 0.0
+Получено: 0.0
+
+UNIT-08 | ПРОЙДЕН
+Unit: StatisticsService.describe
+Вход: values=[1,2,3], missing=2
+Ожидалось: n=3, missing=2, mean=2, median=2
+Получено: n=3, пропуски=2, min=1, max=3, среднее=2, медиана=2, СКО=1, Q1=1, Q3=3
+
+UNIT-09 | ПРОЙДЕН
+Unit: StatisticsService.describe
+Вход: пустой список
+Ожидалось: ValueError: Столбец не содержит числовых значений
+Получено: Столбец не содержит числовых значений
+
+UNIT-10 | ПРОЙДЕН
+Unit: RowFilter.apply
+Вход: qty > 10 на [5,10,15]
+Ожидалось: 1 строка со значением 15; исходный набор 3 строки
+Получено: фильтр=1, исходный=3, значение=15
+
+UNIT-11 | ПРОЙДЕН
+Unit: RowFilter.apply
+Вход: name содержит «сев» без учёта регистра
+Ожидалось: 2 строки: Север, Север
+Получено: ['Север', 'Север']
+
+UNIT-12 | ПРОЙДЕН
+Unit: RowFilter.apply
+Вход: оператор «??»
+Ожидалось: ValueError: Неизвестный оператор
+Получено: Неизвестный оператор: ??
+
+UNIT-13 | ПРОЙДЕН
+Unit: GroupAggregator.aggregate
+Вход: sum(qty) по region
+Ожидалось: Север=12, Юг=10
+Получено: {'Север': 12.0, 'Юг': 10.0}
+
+UNIT-14 | ПРОЙДЕН
+Unit: GroupAggregator.aggregate
+Вход: mean при полном отсутствии чисел в группе
+Ожидалось: значение None для пустой числовой группы
+Получено: [{'group': 'A', 'func': 'mean', 'value': None}]
+
+UNIT-15 | ПРОЙДЕН
+Unit: Correlation.pearson
+Вход: x=1,2,3 и y=2,4,6
+Ожидалось: r=1
+Получено: 1.000000
+
+UNIT-16 | ПРОЙДЕН
+Unit: Correlation.pearson
+Вход: x=1,2,3 и y=1,1,1
+Ожидалось: ValueError: нулевая дисперсия
+Получено: Нулевая дисперсия, корреляция не определена
+
+UNIT-17 | ПРОЙДЕН
+Unit: Correlation.pearson
+Вход: ряды разной длины
+Ожидалось: ValueError: Ряды разной длины
+Получено: Ряды разной длины
+
+UNIT-18 | ПРОЙДЕН
+Unit: OutlierFinder.find
+Вход: индексы (0..5) значения 1,2,3,4,5,100
+Ожидалось: один выброс: строка 6 = 100, ограждение [-2.5; 9.5]
+Получено: Q1=2.0000, Q3=5.0000, IQR=3.0000
+ограждение [-2.5000; 9.5000]
+выбросов: 1
+  строка 6: 100.0
+
+UNIT-19 | ПРОЙДЕН
+Unit: OutlierFinder.find
+Вход: три точки
+Ожидалось: ValueError: нужно не меньше 4
+Получено: Недостаточно числовых значений для поиска выбросов (нужно не меньше 4)
+
+UNIT-20 | ПРОЙДЕН
+Unit: OutlierFinder.find
+Вход: значение ровно на верхнем ограждении
+Ожидалось: выбросов 0
+Получено: hits=0, upper=12.0
+
+UNIT-21 | ПРОЙДЕН
+Unit: Dataset.numeric_series
+Вход: столбец value: 1, пусто, 3, abc
+Ожидалось: числа [1,3], пропуски 2
+Получено: values=[1.0, 3.0], missing=2
+
+UNIT-22 | ПРОЙДЕН
+Unit: Dataset.copy
+Вход: изменение копии
+Ожидалось: исходные строки не меняются
+Получено: original=1, copy=changed
+
+UNIT-23 | ПРОЙДЕН
+Unit: Dataset.from_csv
+Вход: повторяющийся заголовок a,a
+Ожидалось: ValueError: Повторяющийся столбец
+Получено: Повторяющийся столбец: a
+
+UNIT-24 | ПРОЙДЕН
+Unit: Dataset.require_column
+Вход: столбец «нет»
+Ожидалось: ValueError: Столбец не найден
+Получено: Столбец не найден: нет

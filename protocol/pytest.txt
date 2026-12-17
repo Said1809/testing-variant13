@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Саид\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Саид\Desktop\Тестирование_вар13
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 21 items
+
+tests/test_automated.py::test_blackbox_catalog_passes PASSED             [  4%]
+tests/test_automated.py::test_sample_orders_shape PASSED                 [  9%]
+tests/test_automated.py::test_mean_of_known_prices_subset PASSED         [ 14%]
+tests/test_automated.py::test_comma_decimal_and_spaces PASSED            [ 19%]
+tests/test_automated.py::test_group_functions[count-expected0] PASSED    [ 23%]
+tests/test_automated.py::test_group_functions[min-expected1] PASSED      [ 28%]
+tests/test_automated.py::test_group_functions[max-expected2] PASSED      [ 33%]
+tests/test_automated.py::test_group_functions[mean-expected3] PASSED     [ 38%]
+tests/test_automated.py::test_group_on_empty_dataset PASSED              [ 42%]
+tests/test_automated.py::test_filter_does_not_change_source PASSED       [ 47%]
+tests/test_automated.py::test_filter_empty_query PASSED                  [ 52%]
+tests/test_automated.py::test_contains_is_case_insensitive PASSED        [ 57%]
+tests/test_automated.py::test_correlation_skips_incomplete_pairs PASSED  [ 61%]
+tests/test_automated.py::test_correlation_length_guard_inside_service PASSED [ 66%]
+tests/test_automated.py::test_outliers_row_numbers PASSED                [ 71%]
+tests/test_automated.py::test_just_above_fence_is_outlier PASSED         [ 76%]
+tests/test_automated.py::test_overview_mentions_numeric_and_text_columns PASSED [ 80%]
+tests/test_automated.py::test_sample_stdev_formula PASSED                [ 85%]
+tests/test_automated.py::test_duplicate_column PASSED                    [ 90%]
+tests/test_automated.py::test_gui_window_builds PASSED                   [ 95%]
+tests/test_lab3.py::test_integration_catalog_passes PASSED               [100%]
+
+============================= 21 passed in 0.35s ==============================
